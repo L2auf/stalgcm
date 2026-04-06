@@ -16,11 +16,11 @@
             
             <example correction="ano-ano" type="incorrect">Bumili siya ng <marker>anu-ano</marker> sa palengke.</example>
             <example correction="Sino-sino" type="incorrect"><marker>Sinu-sino</marker> ang mga bisita mo?</example>
-            <example correction="paano-paanong" type="incorrect">Hindi ko alam kung <marker>paanu-paanong</marker> paraan ang gagawin.</example>
+            <example correction="kanino-kanino" type="incorrect">Hindi ko alam kung <marker>kaninu-kanino</marker> siya nagtatanong.</example>
             
             <example type="correct">Bumili siya ng <marker>ano-ano</marker> sa palengke.</example>
             <example type="correct"><marker>Sino-sino</marker> ang mga bisita mo?</example>
-            <example type="correct">Hindi ko alam kung <marker>paano-paanong</marker> paraan ang gagawin.</example>
+            <example type="correct">Hindi ko alam kung <marker>kanino-kanino</marker> siya nagtatanong.</example>
         </rule>
 
         <rule id="ASIMILASYONG_GANAP_PANG" name="Asimilasyon ng Unlaping Pang-">
@@ -41,23 +41,23 @@
             <example type="correct">Ito ay isang <marker>pampamilyang</marker> isyu.</example>
         </rule>
 
-        <rule id="LOANWORD_SYON_SIYON" name="Hiram na Salita (-syon vs -siyon)">
+       <rule id="GITLING_TAMBILANG" name="Gitling sa Unlapi at Tambilang (Ika- / Pang-)">
             <pattern case_sensitive="no">
-                <token regexp="yes">([Dd]irek|[Kk]olek|[Kk]onek|[Pp]rotek|[Aa]k|[Ll]ek|[Ee]lek)syon(g?)<exception regexp="yes">.*siyon.*</exception></token>
+                <token regexp="yes">ika|pang</token>
+                <token regexp="yes">[0-9]+(ng)?</token>
             </pattern>
             <message>
-                Ayon sa Manwal sa Masinop na Pagsulat, ang mga salitang hiram na may kumpol-katinig (consonant cluster) bago ang 'y' ay nilalagyan ng 'i'. Ang tamang baybay ay <suggestion><match no="1" regexp_match="([Dd]irek|[Kk]olek|[Kk]onek|[Pp]rotek|[Aa]k|[Ll]ek|[Ee]lek)syon(g?)" regexp_replace="$1siyon$2"/></suggestion>.
+                Ginagamit ang gitling kapag inilalakip ang unlaping 'ika-' o 'pang-' sa tambilang (numero). Ang tamang baybay ay <suggestion><match no="1"/>-<match no="2" regexp_match="([0-9]+)(ng)?" regexp_replace="$1$2"/></suggestion>.
             </message>
-            <short>Kulang ng patinig na 'i'</short>
+            <short>Kulang ng gitling</short>
             
-            <example correction="direksiyon" type="incorrect">Nawala siya dahil mali ang <marker>direksyon</marker>.</example>
-            <example correction="Koleksiyon" type="incorrect">Maganda ang <marker>Koleksyon</marker> niya ng mga sapatos.</example>
-            <example correction="aksiyon" type="incorrect">Kailangan natin ng mabilis na <marker>aksyon</marker>.</example>
+            <example correction="pang-4" type="incorrect">Yung <marker>pang 4</marker> na kape ko na ata.</example>
+            <example correction="pang-1" type="incorrect">Borinb, gawa tau cof na <marker>pang 1</marker> hour.</example>
+            <example correction="pang-6" type="incorrect">hello! genuinely asking pwede po ba mag nap & chill ng dalawa lang kayo? like pwede i-avail yung room na <marker>pang 6</marker> person ata if i’m not mistaken.</example>
             
-            <example type="correct">Nawala siya dahil mali ang <marker>direksiyon</marker>.</example>
-            <example type="correct">Maganda ang <marker>Koleksiyon</marker> niya ng mga sapatos.</example>
-            <example type="correct">Kailangan natin ng mabilis na <marker>aksiyon</marker>.</example>
+            <example type="correct">Yung <marker>pang-4</marker> na kape ko na ata.</example>
+            <example type="correct">Borinb, gawa tau cof na <marker>pang-1</marker> hour.</example>
+            <example type="correct">hello! genuinely asking pwede po ba mag nap & chill ng dalawa lang kayo? like pwede i-avail yung room na <marker>pang-6</marker> person ata if i’m not mistaken.</example>
         </rule>
-
     </category>
 </rules>
